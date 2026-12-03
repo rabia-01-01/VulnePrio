@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vp-bg-canvas: #f5f7fa;
+  --vp-bg-surface: #ffffff;
+  --vp-bg-sidebar: #f0f2f5;
+  --vp-text-primary: #20242c;
+  --vp-text-secondary: #64748b;
+  --vp-border: #e2e8f0;
+  --vp-soft-blue: #eaf0ff;
+  --vp-soft-green: #e8f5ef;
+  --vp-soft-orange: #fff3e5;
+  --vp-soft-amber: #fef7e0;
+  --vp-soft-red: #fcebec;
+}
+
+.dark {
+  --vp-bg-canvas: #0f172a;
+  --vp-bg-surface: #1e293b;
+  --vp-bg-sidebar: #162032;
+  --vp-text-primary: #f1f5f9;
+  --vp-text-secondary: #94a3b8;
+  --vp-border: #334155;
+  --vp-soft-blue: rgba(66, 99, 235, 0.18);
+  --vp-soft-green: rgba(49, 155, 120, 0.18);
+  --vp-soft-orange: rgba(233, 148, 58, 0.18);
+  --vp-soft-amber: rgba(214, 168, 62, 0.18);
+  --vp-soft-red: rgba(220, 85, 85, 0.18);
+}
+
+@layer base {
+  body {
+    background-color: var(--vp-bg-canvas);
+    color: var(--vp-text-primary);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #4263eb;
+    outline-offset: 2px;
+  }
+}
