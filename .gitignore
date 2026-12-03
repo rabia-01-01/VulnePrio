@@ -1,0 +1,170 @@
+# ============================================================================
+# VulnPrio — .gitignore
+# Protects secrets, runtime databases, ML/NLP caches, build outputs, and OS/IDE files
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 1. Environment Secrets & Local Certificates / Keys
+# ----------------------------------------------------------------------------
+.env
+.env.*
+.envrc
+!.env.example
+!*/.env.example
+!backend/.env.example
+!frontend/.env.example
+
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.secret
+secrets/
+credentials.json
+
+# ----------------------------------------------------------------------------
+# 2. Runtime Storage, Databases & Local Data Volumes
+# ----------------------------------------------------------------------------
+# Keep empty directory placeholders (.gitkeep) while ignoring all runtime data
+storage/**
+!storage/**/
+!storage/**/.gitkeep
+
+# Databases & lock/WAL files (DuckDB, SQLite secrets store, local Postgres binds)
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+pgdata/
+postgres_data/
+ollama_data/
+
+# Raw feeds, intermediate datasets, exports, and temp uploads
+*.parquet
+*.feather
+*.arrow
+uploads/
+exports/
+reports_output/
+tmp/
+temp/
+
+# ----------------------------------------------------------------------------
+# 3. ML / NLP Model Binaries & HuggingFace / Sentence-Transformers Caches
+# ----------------------------------------------------------------------------
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.lgb
+.cache/
+.huggingface/
+huggingface_cache/
+sentence_transformers_cache/
+mlruns/
+catboost_info/
+
+# ----------------------------------------------------------------------------
+# 4. Python / Backend Tooling & Virtual Environments
+# ----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+.Python
+.venv/
+.venv*/
+venv/
+venv*/
+env/
+env*/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+dist/
+build/
+eggs/
+.eggs/
+develop-eggs/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+.ipynb_checkpoints/
+
+# ----------------------------------------------------------------------------
+# 5. Node / Frontend / Vite / Vitest / Playwright
+# ----------------------------------------------------------------------------
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/coverage/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+.npm/
+.pnpm-store/
+.yarn/
+.pnp.*
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# End-to-end test artifacts (Phase 13 Playwright)
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+tests/e2e/screenshots/
+tests/e2e/videos/
+
+# ----------------------------------------------------------------------------
+# 6. Docker & Local Deployment Overrides
+# ----------------------------------------------------------------------------
+docker-compose.override.yml
+deployment/**/*.env
+deployment/local/*.local.*
+
+# ----------------------------------------------------------------------------
+# 7. Logs, Backups, IDE & OS Artifacts
+# ----------------------------------------------------------------------------
+logs/
+*.log
+*.bak
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
